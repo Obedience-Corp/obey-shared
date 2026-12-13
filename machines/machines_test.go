@@ -92,3 +92,14 @@ func TestDefaultPathNoHomeIsAnError(t *testing.T) {
 		t.Fatalf("DefaultPath() = (%q, %v), want (\"\", ErrNoHome)", got, err)
 	}
 }
+
+func TestDefaultPathBlankHomeIsAnError(t *testing.T) {
+	t.Setenv(EnvMachinesPath, "")
+	t.Setenv("XDG_CONFIG_HOME", "")
+	t.Setenv("HOME", "  ")
+	t.Setenv("USERPROFILE", "  ")
+	got, err := DefaultPath()
+	if !errors.Is(err, ErrNoHome) || got != "" {
+		t.Fatalf("DefaultPath() = (%q, %v), want (\"\", ErrNoHome)", got, err)
+	}
+}

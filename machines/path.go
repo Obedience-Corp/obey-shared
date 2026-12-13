@@ -2,8 +2,10 @@ package machines
 
 import (
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 )
 
 // EnvMachinesPath overrides the registry location. The name is camp's.
@@ -22,7 +24,10 @@ func DefaultPath() (string, error) {
 		return filepath.Join(xdg, "obey", "machines.yaml"), nil
 	}
 	home, err := os.UserHomeDir()
-	if err != nil || home == "" {
+	if err != nil {
+		return "", fmt.Errorf("%w: %w", ErrNoHome, err)
+	}
+	if strings.TrimSpace(home) == "" {
 		return "", ErrNoHome
 	}
 	return filepath.Join(home, ".obey", "machines.yaml"), nil
