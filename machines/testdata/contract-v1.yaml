@@ -1,0 +1,13 @@
+version: 1
+region: us-east
+machines:
+  - id: devbox
+    label: Dev Box
+    host: devbox.tailnet.ts.net
+    auth_method: ssh-agent
+    ssh_user: lance
+    identity_file: ~/.ssh/id_ed25519
+    future_field: ignored
+  - id: buildbox
+    host: buildbox.ts.net
+    auth_method: tailscale-ssh
